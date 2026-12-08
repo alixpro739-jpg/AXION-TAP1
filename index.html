@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#090909"><title>AXION TAP</title>
+<style>
+:root{--gold:#f4c542;--gold2:#ffdf75;--bg:#090909;--panel:#171717;--muted:#a9a9a9}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(ellipse at 50% 22%,#29200b 0,#111 34%,#080808 75%);color:#fff;font-family:Tahoma,"Noto Sans Arabic",Arial,sans-serif;min-height:100vh;overflow-x:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+button{font-family:inherit}
+.wrap{max-width:520px;margin:auto;padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(96px + env(safe-area-inset-bottom,0px))}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.brand{font-weight:900;letter-spacing:2px;color:var(--gold);font-size:23px}.version{font-size:10px;color:#999;border:1px solid #49402a;padding:5px 9px;border-radius:20px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat,.panel{background:linear-gradient(145deg,#202020,#111);border:1px solid #3c321b;border-radius:16px;padding:13px}.stat small{color:#aaa;font-size:11px}.stat strong{display:block;color:var(--gold2);font-size:19px;margin-top:6px;direction:ltr;text-align:right}
+.center{text-align:center;padding:20px 0 16px}.hint{font-size:12px;color:#aaa;margin:0 0 12px}.coin-wrap{height:238px;display:grid;place-items:center;position:relative}
+.coin{width:190px;height:190px;border-radius:50%;border:8px solid #9c6a0a;background:radial-gradient(circle at 35% 25%,#fff0a8 0,#ffdf69 13%,#d89a12 43%,#8c5700 74%,#f6c746 100%);box-shadow:0 0 0 7px #30230d,0 0 38px #d69a1c88,inset 0 0 0 4px #fff3a0;display:grid;place-items:center;color:#4b2c00;font-weight:1000;font-size:66px;text-shadow:0 2px 0 #ffe9a0;cursor:pointer;user-select:none;touch-action:none;transition:transform .08s}
+.coin:active{transform:scale(.94)}.coin-label{font-size:10px;letter-spacing:3px;color:#6b4300;margin-top:-48px;position:relative;font-weight:bold;pointer-events:none}
+.float{position:absolute;color:#ffe27c;font-weight:bold;font-size:22px;pointer-events:none;animation:up .75s ease-out forwards;text-shadow:0 2px 8px #000}
+@keyframes up{to{transform:translateY(-85px);opacity:0}}
+.energy{margin:10px 0 18px}.barhead{display:flex;justify-content:space-between;color:#bbb;font-size:12px;margin-bottom:8px}.bar{height:10px;border-radius:10px;background:#333;overflow:hidden}.fill{height:100%;width:100%;background:linear-gradient(90deg,#bd8310,#ffe17b);transition:width .2s}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.tab{border:1px solid #40351d;background:#171717;color:#ccc;padding:12px 4px;border-radius:12px;font-weight:bold}.tab.active{background:#33270e;color:#ffdc70;border-color:#c18c1c}
+.section-title{color:var(--gold);font-size:17px;margin:18px 2px 10px}.upgrade{display:flex;align-items:center;gap:10px;margin-bottom:9px}.uicon{width:42px;height:42px;display:grid;place-items:center;background:#30240d;border-radius:12px;font-size:21px}.uinfo{flex:1}.uinfo b{font-size:13px}.uinfo small{display:block;color:#aaa;margin-top:5px;font-size:10px}.buy{background:linear-gradient(135deg,#f8d66e,#c18a19);color:#211600;border:0;border-radius:10px;padding:9px 10px;font-weight:900;min-width:88px;transition:opacity .15s}
+.hidden{display:none}.daily{width:100%;border:1px solid #b88920;background:#2c210b;color:#ffe08a;padding:14px;border-radius:13px;font-weight:bold;font-size:14px}.foot{position:fixed;bottom:0;left:0;right:0;background:#0b0b0bf2;border-top:1px solid #332a18;text-align:center;padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px));color:#777;font-size:10px}
+.toast{position:fixed;top:calc(18px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:#29210e;border:1px solid #a87b1a;color:#ffe18a;padding:10px 16px;border-radius:20px;opacity:0;transition:.2s;pointer-events:none;z-index:5;max-width:92%;text-align:center}.toast.show{opacity:1}
+</style></head>
+<body><div class="wrap">
+<header class="top"><div class="brand">AXION TAP</div><div class="version">نسخه 1.0</div></header>
+<div class="stats">
+ <div class="stat"><small>موجودی سکه</small><strong id="coins">0</strong></div>
+ <div class="stat"><small>درآمد خودکار / ساعت</small><strong id="income">0</strong></div>
+</div>
+<main id="home">
+ <div class="center"><p class="hint">برای دریافت سکه، روی سکه بزن!</p>
+ <div class="coin-wrap" id="coinArea"><div class="coin" id="coin">A</div></div>
+ <div class="coin-label">AXION GOLD</div></div>
+ <div class="energy"><div class="barhead"><span>⚡ انرژی</span><span id="energyText">1000 / 1000</span></div><div class="bar"><div class="fill" id="energyFill"></div></div></div>
+ <div class="panel" style="display:flex;justify-content:space-between;align-items:center"><div><b>قدرت هر ضربه</b><small style="display:block;color:#aaa;margin-top:5px" id="power">+1 سکه</small></div><div style="color:#f5ce61;font-size:23px">✦</div></div>
+</main>
+<section id="shop" class="hidden"><h3 class="section-title">فروشگاه ارتقا</h3><div id="upgrades"></div></section>
+<section id="daily" class="hidden"><h3 class="section-title">پاداش روزانه</h3><div class="panel"><p>هر روز وارد بازی شو و جایزه بگیر.</p><button class="daily" id="claim">دریافت جایزه امروز 🎁</button><p id="dailyStatus" style="color:#aaa;font-size:12px"></p></div></section>
+<nav class="tabs"><button class="tab active" data-tab="home">خانه</button><button class="tab" data-tab="shop">ارتقاها</button><button class="tab" data-tab="daily">جایزه روزانه</button></nav>
+</div><div class="foot">AXION TAP • بازی آفلاین • پیشرفت روی همین دستگاه ذخیره می‌شود</div><div class="toast" id="toast"></div>
+<script>
+const KEY='axion_tap_save_v1';
+const defaults={coins:0,power:1,energy:1000,maxEnergy:1000,regen:2,income:0,levels:{power:0,energy:0,regen:0,income:0},last:Date.now(),lastDaily:'',lastDailyTs:0};
+const num=(v,d)=>(typeof v==='number'&&isFinite(v))?v:d;
+// Load the save safely: a corrupt/odd save must never blank the game.
+function load(){
+ let raw={};
+ try{const p=JSON.parse(localStorage.getItem(KEY)||'{}');if(p&&typeof p==='object')raw=p}catch(e){}
+ const st={...defaults,levels:{...defaults.levels}};
+ st.coins=Math.max(0,num(raw.coins,0));
+ st.power=Math.max(1,num(raw.power,1));
+ st.maxEnergy=Math.max(1,num(raw.maxEnergy,1000));
+ st.energy=Math.min(st.maxEnergy,Math.max(0,num(raw.energy,st.maxEnergy)));
+ st.regen=Math.max(0,num(raw.regen,2));
+ st.income=Math.max(0,num(raw.income,0));
+ const lv=(raw.levels&&typeof raw.levels==='object')?raw.levels:{};
+ for(const k in st.levels)st.levels[k]=Math.max(0,Math.floor(num(lv[k],0)));
+ st.last=Math.min(Date.now(),num(raw.last,Date.now()));
+ st.lastDaily=typeof raw.lastDaily==='string'?raw.lastDaily:'';
+ st.lastDailyTs=num(raw.lastDailyTs,0);
+ return st;
+}
+let s=load();
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.floor(n).toLocaleString('en-US');
+const plus=n=>'\u200E+'+fmt(n);
+function save(){s.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+window.__axionSave=save;
+let toastTimer=0;
+function toast(t,ms){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('show'),ms||1400)}
+
+const defs=[
+ {id:'power',name:'قدرت ضربه',desc:'با هر لمس سکه بیشتری بگیر',icon:'👆',base:60,apply:()=>s.power+=1},
+ {id:'energy',name:'ظرفیت انرژی',desc:'افزایش حداکثر انرژی',icon:'⚡',base:100,apply:()=>{s.maxEnergy+=200;s.energy=s.maxEnergy}},
+ {id:'regen',name:'بازیابی انرژی',desc:'انرژی سریع‌تر برمی‌گردد',icon:'🔋',base:140,apply:()=>s.regen+=1},
+ {id:'income',name:'درآمد خودکار',desc:'حتی بدون لمس سکه بگیر',icon:'🪙',base:180,apply:()=>s.income+=1}
+];
+function cost(d){return Math.floor(d.base*Math.pow(1.55,s.levels[d.id]||0))}
+
+// The upgrade list is built ONCE and only its texts are updated afterwards,
+// so a finger pressing a buy button is never lost to a re-render.
+const upEl=$('upgrades');
+upEl.innerHTML=defs.map(d=>`<div class="panel upgrade"><div class="uicon">${d.icon}</div><div class="uinfo"><b data-name="${d.id}"></b><small>${d.desc}</small></div><button class="buy" data-buy="${d.id}"></button></div>`).join('');
+const upRefs={};
+defs.forEach(d=>{upRefs[d.id]={name:upEl.querySelector(`[data-name="${d.id}"]`),btn:upEl.querySelector(`[data-buy="${d.id}"]`)}});
+function renderUpgrades(){
+ defs.forEach(d=>{
+  const r=upRefs[d.id],c=cost(d);
+  r.name.textContent=d.name+' • سطح '+s.levels[d.id];
+  r.btn.textContent=fmt(c)+' 🪙';
+  r.btn.style.opacity=s.coins>=c?'1':'.55';
+ });
+}
+const todayStr=()=>new Date().toDateString();
+function render(){
+ $('coins').textContent=fmt(s.coins);
+ $('income').textContent=fmt(s.income*60);
+ $('power').textContent=plus(s.power)+' سکه';
+ $('energyText').textContent=fmt(s.energy)+' / '+fmt(s.maxEnergy);
+ $('energyFill').style.width=(s.energy/s.maxEnergy*100)+'%';
+ const claimed=s.lastDaily===todayStr(),rolledBack=!claimed&&Date.now()<s.lastDailyTs;
+ $('dailyStatus').textContent=claimed?'جایزه امروز دریافت شده است.':rolledBack?'تاریخ و ساعت دستگاه را درست کنید.':'جایزه امروز آماده دریافت است.';
+ $('claim').disabled=claimed||rolledBack;
+ $('claim').style.opacity=$('claim').disabled?'.45':'1';
+ renderUpgrades();
+}
+
+// Tap on pointerdown: instant response and every finger counts (multi-touch).
+const coinArea=$('coinArea');
+$('coin').addEventListener('pointerdown',e=>{
+ e.preventDefault();
+ if(s.energy<1){toast('انرژی کافی نداری!');return}
+ s.energy-=1;s.coins+=s.power;
+ if(coinArea.childElementCount<40){
+  const r=coinArea.getBoundingClientRect(),f=document.createElement('span');
+  f.className='float';f.textContent=plus(s.power);
+  f.style.left=Math.max(0,Math.min(r.width-50,e.clientX-r.left-12))+'px';
+  f.style.top=Math.max(0,e.clientY-r.top-34)+'px';
+  coinArea.appendChild(f);setTimeout(()=>f.remove(),800);
+ }
+ render();
+});
+upEl.addEventListener('click',e=>{
+ const b=e.target.closest('[data-buy]');if(!b)return;
+ const id=b.dataset.buy,d=defs.find(x=>x.id===id),c=cost(d);
+ if(s.coins<c){toast('سکه کافی نیست!');return}
+ s.coins-=c;s.levels[id]++;d.apply();render();save();toast('ارتقا انجام شد!');
+});
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));
+ ['home','shop','daily'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.tab));
+}));
+$('claim').addEventListener('click',()=>{
+ if(s.lastDaily===todayStr()||Date.now()<s.lastDailyTs)return;
+ s.coins+=500;s.lastDaily=todayStr();s.lastDailyTs=Date.now();render();save();toast('۵۰۰ سکه جایزه گرفتی!');
+});
+
+// Passive income + energy regen. lastTick is separate from the saved timestamp,
+// so tapping/saving can no longer swallow income or regen.
+let lastTick=s.last;
+function tick(){
+ const now=Date.now(),secs=Math.max(0,Math.min(3600,(now-lastTick)/1000));
+ lastTick=now;
+ if(secs>0){
+  const gain=s.income*secs/60;
+  s.coins+=gain;
+  s.energy=Math.min(s.maxEnergy,s.energy+s.regen*secs);
+  if(secs>=60&&gain>=1)toast('درآمد آفلاین: '+plus(gain)+' سکه',2600);
+ }
+ render();save();
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else tick()});
+window.addEventListener('pagehide',save);
+tick();setInterval(tick,1000);
+</script></body></html>
